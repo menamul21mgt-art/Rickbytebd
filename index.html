@@ -373,31 +373,31 @@ footer a:hover{color:white}
 
   <div class="category-grid">
     <div class="category" onclick="filterCategory('Mobile Accessories')">
-      <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500" alt="Mobile">
+      <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500" data-title-image="Mobile Accessories" data-image-type="case" alt="Mobile Accessories">
       <h3>Mobile Accessories</h3>
     </div>
     <div class="category" onclick="filterCategory('Chargers & Cables')">
-      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500" alt="Chargers">
+      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500" data-title-image="Chargers & Cables" data-image-type="charger" alt="Chargers and Cables">
       <h3>Chargers & Cables</h3>
     </div>
     <div class="category" onclick="filterCategory('Audio')">
-      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" alt="Audio">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500" data-title-image="Audio Gadgets" data-image-type="headphones" alt="Audio Gadgets">
       <h3>Audio Gadgets</h3>
     </div>
     <div class="category" onclick="filterCategory('Laptop Accessories')">
-      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" alt="Laptop">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500" data-title-image="Laptop Accessories" data-image-type="laptop-stand" alt="Laptop Accessories">
       <h3>Laptop Accessories</h3>
     </div>
     <div class="category" onclick="filterCategory('Computer Peripherals')">
-      <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" alt="Computer">
+      <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500" data-title-image="Computer Peripherals" data-image-type="keyboard" alt="Computer Peripherals">
       <h3>Computer Peripherals</h3>
     </div>
     <div class="category" onclick="filterCategory('Storage')">
-      <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500" alt="Storage">
+      <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500" data-title-image="Storage Devices" data-image-type="storage" alt="Storage Devices">
       <h3>Storage Devices</h3>
     </div>
     <div class="category" onclick="filterCategory('Smart Gadgets')">
-      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" alt="Smartwatch">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500" data-title-image="Smart Gadgets" data-image-type="watch" alt="Smart Gadgets">
       <h3>Smart Gadgets</h3>
     </div>
   </div>
@@ -646,35 +646,93 @@ footer a:hover{color:white}
 <div class="toast" id="toast"></div>
 
 <script>
+function makeTitleImage(title, type){
+ const accents={
+  case:"#315efb",glass:"#0ea5a4",stand:"#f59e0b",charger:"#315efb",cable:"#0ea5a4",
+  "car-charger":"#f97316",earbuds:"#e11d48",headphones:"#315efb",speaker:"#0ea5a4",
+  sleeve:"#f59e0b","laptop-stand":"#315efb",webcam:"#e11d48",keyboard:"#315efb",
+  mousepad:"#0ea5a4",hub:"#f97316","sd-card":"#315efb","flash-drive":"#0ea5a4",
+  "otg-drive":"#f97316",watch:"#315efb","ring-light":"#e11d48",fan:"#0ea5a4",storage:"#315efb"
+ };
+ const accent=accents[type]||"#315efb";
+ const visuals={
+  case:`<rect x="220" y="82" width="160" height="205" rx="25" fill="${accent}"/><rect x="238" y="100" width="124" height="169" rx="17" fill="#f8fafc"/><circle cx="280" cy="125" r="13" fill="${accent}"/><circle cx="314" cy="125" r="13" fill="${accent}"/>`,
+  glass:`<rect x="220" y="72" width="160" height="220" rx="25" fill="#dbeafe" stroke="${accent}" stroke-width="8"/><rect x="238" y="90" width="124" height="184" rx="16" fill="#ffffff" opacity=".72"/><path d="M252 108h95M252 126h95" stroke="${accent}" stroke-width="4" opacity=".7"/>`,
+  stand:`<rect x="220" y="88" width="160" height="112" rx="14" fill="${accent}"/><rect x="240" y="108" width="120" height="72" rx="8" fill="#f8fafc"/><path d="M300 200v55M245 274h110" stroke="#344054" stroke-width="14" stroke-linecap="round"/>`,
+  charger:`<rect x="244" y="92" width="112" height="150" rx="18" fill="${accent}"/><rect x="276" y="65" width="16" height="34" rx="4" fill="#344054"/><rect x="308" y="65" width="16" height="34" rx="4" fill="#344054"/><path d="M300 242v34c0 28 25 32 25 32" fill="none" stroke="#344054" stroke-width="12" stroke-linecap="round"/>`,
+  cable:`<path d="M174 180c0 80 72 80 72 0s72-80 72 0 72 80 72 0" fill="none" stroke="${accent}" stroke-width="20" stroke-linecap="round"/><rect x="153" y="156" width="38" height="48" rx="8" fill="#344054"/><rect x="390" y="156" width="58" height="48" rx="8" fill="#344054"/><rect x="435" y="168" width="22" height="24" rx="4" fill="#f8fafc"/>`,
+  "car-charger":`<path d="M172 218l30-70h196l30 70v60H172z" fill="${accent}"/><rect x="216" y="170" width="56" height="26" rx="6" fill="#f8fafc"/><rect x="328" y="170" width="56" height="26" rx="6" fill="#f8fafc"/><circle cx="220" cy="278" r="20" fill="#344054"/><circle cx="380" cy="278" r="20" fill="#344054"/><rect x="292" y="92" width="16" height="72" rx="8" fill="#344054"/>`,
+  earbuds:`<path d="M244 122a38 38 0 1 1-38 38v55a20 20 0 0 0 40 0v-55" fill="${accent}"/><path d="M356 122a38 38 0 1 0 38 38v55a20 20 0 0 1-40 0v-55" fill="${accent}"/><rect x="252" y="205" width="32" height="68" rx="16" fill="#344054"/><rect x="316" y="205" width="32" height="68" rx="16" fill="#344054"/>`,
+  headphones:`<path d="M205 205v-35a95 95 0 0 1 190 0v35" fill="none" stroke="${accent}" stroke-width="24" stroke-linecap="round"/><rect x="178" y="190" width="55" height="95" rx="20" fill="#344054"/><rect x="367" y="190" width="55" height="95" rx="20" fill="#344054"/>`,
+  speaker:`<rect x="182" y="116" width="236" height="145" rx="34" fill="${accent}"/><circle cx="250" cy="188" r="47" fill="#f8fafc"/><circle cx="250" cy="188" r="24" fill="#344054"/><circle cx="350" cy="188" r="29" fill="#f8fafc"/><path d="M205 285h190" stroke="#344054" stroke-width="13" stroke-linecap="round"/>`,
+  sleeve:`<rect x="184" y="82" width="232" height="205" rx="20" fill="${accent}"/><rect x="205" y="105" width="190" height="145" rx="12" fill="#f8fafc"/><path d="M220 132h160M220 226h160" stroke="#cbd5e1" stroke-width="5"/>`,
+  "laptop-stand":`<rect x="192" y="80" width="216" height="138" rx="12" fill="${accent}"/><rect x="210" y="98" width="180" height="102" rx="5" fill="#f8fafc"/><path d="M245 218l-38 68h186l-38-68" fill="none" stroke="#344054" stroke-width="13" stroke-linejoin="round"/>`,
+  webcam:`<rect x="178" y="120" width="244" height="126" rx="35" fill="${accent}"/><circle cx="300" cy="183" r="48" fill="#f8fafc"/><circle cx="300" cy="183" r="25" fill="#344054"/><path d="M268 247h64v34h-64z" fill="#344054"/>`,
+  keyboard:`<rect x="154" y="112" width="292" height="125" rx="16" fill="${accent}"/><path d="M180 145h240M180 175h240M180 205h240" stroke="#f8fafc" stroke-width="12" stroke-dasharray="18 9"/><rect x="302" y="254" width="88" height="50" rx="22" fill="#344054"/>`,
+  mousepad:`<rect x="140" y="86" width="320" height="210" rx="22" fill="${accent}"/><rect x="168" y="112" width="264" height="158" rx="13" fill="#f8fafc"/><path d="M300 145c-27 0-42 23-42 53s15 53 42 53 42-23 42-53-15-53-42-53z" fill="#344054"/><path d="M300 145v40" stroke="#f8fafc" stroke-width="6"/>`,
+  hub:`<rect x="164" y="128" width="272" height="104" rx="22" fill="${accent}"/><rect x="202" y="159" width="35" height="40" rx="6" fill="#f8fafc"/><rect x="260" y="159" width="35" height="40" rx="6" fill="#f8fafc"/><rect x="318" y="159" width="35" height="40" rx="6" fill="#f8fafc"/><rect x="376" y="159" width="35" height="40" rx="6" fill="#f8fafc"/><path d="M300 232v45" stroke="#344054" stroke-width="12"/>`,
+  "sd-card":`<path d="M222 78h105l51 51v157H222z" fill="${accent}"/><path d="M327 78v51h51" fill="#f8fafc" opacity=".8"/><path d="M252 148v95M282 148v95M312 148v95M342 148v95" stroke="#f8fafc" stroke-width="9"/>`,
+  "flash-drive":`<rect x="180" y="132" width="240" height="100" rx="50" fill="${accent}"/><rect x="366" y="151" width="70" height="62" rx="8" fill="#344054"/><path d="M190 182h70" stroke="#f8fafc" stroke-width="10"/><circle cx="310" cy="182" r="17" fill="#f8fafc"/>`,
+  "otg-drive":`<rect x="176" y="140" width="190" height="86" rx="43" fill="${accent}"/><rect x="338" y="157" width="84" height="52" rx="7" fill="#344054"/><rect x="106" y="120" width="90" height="130" rx="18" fill="#f8fafc" stroke="#344054" stroke-width="8"/><circle cx="151" cy="225" r="7" fill="#344054"/>`,
+  watch:`<rect x="260" y="65" width="80" height="75" rx="25" fill="#344054"/><rect x="260" y="220" width="80" height="75" rx="25" fill="#344054"/><circle cx="300" cy="180" r="73" fill="${accent}"/><circle cx="300" cy="180" r="53" fill="#f8fafc"/><path d="M300 180l28-20M300 180v-28" stroke="#344054" stroke-width="8" stroke-linecap="round"/>`,
+  "ring-light":`<circle cx="300" cy="180" r="105" fill="none" stroke="${accent}" stroke-width="30"/><circle cx="300" cy="180" r="52" fill="#f8fafc"/><path d="M300 285v27M250 312h100" stroke="#344054" stroke-width="13" stroke-linecap="round"/>`,
+  fan:`<circle cx="300" cy="175" r="88" fill="${accent}"/><circle cx="300" cy="175" r="20" fill="#344054"/><path d="M300 155c-52-56-82 14-28 29 54 15 43-11 28-29zM320 175c56-52-14-82-29-28-15 54 11 43 29 28zM300 195c52 56 82-14 28-29-54-15-43 11-28 29z" fill="#f8fafc"/><path d="M300 263v40M252 315h96" stroke="#344054" stroke-width="13" stroke-linecap="round"/>`,
+  storage:`<rect x="180" y="105" width="240" height="56" rx="12" fill="${accent}"/><rect x="180" y="153" width="240" height="56" rx="12" fill="#0ea5a4"/><rect x="180" y="201" width="240" height="56" rx="12" fill="#f59e0b"/><circle cx="390" cy="133" r="8" fill="#f8fafc"/><circle cx="390" cy="181" r="8" fill="#f8fafc"/><circle cx="390" cy="229" r="8" fill="#f8fafc"/>`,
+ };
+ const visual=visuals[type]||visuals.storage;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#eaf0fb"/></linearGradient></defs><rect width="600" height="360" fill="url(#bg)"/><circle cx="540" cy="40" r="120" fill="${accent}" opacity=".08"/><path d="M40 310h520" stroke="#d9e2f2" stroke-width="2"/><text x="40" y="45" fill="#667085" font-family="Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="2">RICKBYTE</text><text x="40" y="328" fill="#101828" font-family="Arial,sans-serif" font-size="20" font-weight="700">${title}</text>${visual}</svg>`;
+ return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 // PRODUCT DATABASE
 const products = [
-{id:1,name:"Premium Phone Case",cat:"Mobile Accessories",price:450,desc:"Slim and protective mobile cover.",img:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=500"},
-{id:2,name:"9D Tempered Glass",cat:"Mobile Accessories",price:250,desc:"Full-screen protection.",img:"https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=500"},
-{id:3,name:"Adjustable Phone Stand",cat:"Mobile Accessories",price:420,desc:"Hands-free viewing stand.",img:"https://images.unsplash.com/photo-1586105251261-72a756497a11?w=500"},
+{id:1,name:"Premium Phone Case",cat:"Mobile Accessories",price:450,desc:"Slim and protective mobile cover.",img:makeTitleImage("Premium Phone Case","case")},
 
-{id:4,name:"20W Fast Charger",cat:"Chargers & Cables",price:890,desc:"Compact USB-C fast charger.",img:"https://images.unsplash.com/photo-1591290619762-c588c7c4b3a7?w=500"},
-{id:5,name:"Braided USB-C Cable",cat:"Chargers & Cables",price:290,desc:"Durable charging cable.",img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"},
-{id:6,name:"Dual USB Car Charger",cat:"Chargers & Cables",price:550,desc:"Convenient car charging.",img:"https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?w=500"},
+{id:2,name:"9D Tempered Glass",cat:"Mobile Accessories",price:250,desc:"Full-screen protection.",img:makeTitleImage("9D Tempered Glass","glass")},
 
-{id:7,name:"TWS Wireless Earbuds",cat:"Audio",price:1490,desc:"Wireless music and calling.",img:"https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=500"},
-{id:8,name:"Over-Ear Headphones",cat:"Audio",price:2190,desc:"Comfortable listening experience.",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"},
-{id:9,name:"Bluetooth Speaker",cat:"Audio",price:1790,desc:"Portable wireless speaker.",img:"https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=500"},
+{id:3,name:"Adjustable Phone Stand",cat:"Mobile Accessories",price:420,desc:"Hands-free viewing stand.",img:makeTitleImage("Adjustable Phone Stand","stand")},
 
-{id:10,name:"Laptop Sleeve 15.6",cat:"Laptop Accessories",price:950,desc:"Protective laptop sleeve.",img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"},
-{id:11,name:"Aluminium Laptop Stand",cat:"Laptop Accessories",price:1350,desc:"Ergonomic laptop support.",img:"https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=500"},
-{id:12,name:"HD USB Webcam",cat:"Laptop Accessories",price:1890,desc:"Webcam for meetings and classes.",img:"https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=500"},
 
-{id:13,name:"Wireless Keyboard & Mouse",cat:"Computer Peripherals",price:1650,desc:"Wireless desktop combo.",img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500"},
-{id:14,name:"Extended Mouse Pad",cat:"Computer Peripherals",price:490,desc:"Smooth gaming desk pad.",img:"https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=500"},
-{id:15,name:"4-Port USB Hub",cat:"Computer Peripherals",price:780,desc:"Expand USB connectivity.",img:"https://images.unsplash.com/photo-1625842268584-8f3296236761?w=500"},
+{id:4,name:"20W Fast Charger",cat:"Chargers & Cables",price:890,desc:"Compact USB-C fast charger.",img:makeTitleImage("20W Fast Charger","charger")},
 
-{id:16,name:"64GB MicroSD Card",cat:"Storage",price:690,desc:"Portable digital storage.",img:"https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=500"},
-{id:17,name:"64GB USB Flash Drive",cat:"Storage",price:550,desc:"Compact file storage.",img:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500"},
-{id:18,name:"USB-C OTG Drive",cat:"Storage",price:790,desc:"Convenient file transfer.",img:"https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500"},
+{id:5,name:"Braided USB-C Cable",cat:"Chargers & Cables",price:290,desc:"Durable charging cable.",img:makeTitleImage("Braided USB-C Cable","cable")},
 
-{id:19,name:"Smartwatch",cat:"Smart Gadgets",price:2490,desc:"Smart everyday companion.",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"},
-{id:20,name:"Mini Ring Light",cat:"Smart Gadgets",price:850,desc:"Lighting for video calls.",img:"https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"},
-{id:21,name:"Rechargeable Mini Fan",cat:"Smart Gadgets",price:590,desc:"Compact portable mini fan.",img:"https://images.unsplash.com/photo-1618941716939-553df3c6c278?w=500"}
+{id:6,name:"Dual USB Car Charger",cat:"Chargers & Cables",price:550,desc:"Convenient car charging.",img:makeTitleImage("Dual USB Car Charger","car-charger")},
+
+
+{id:7,name:"TWS Wireless Earbuds",cat:"Audio",price:1490,desc:"Wireless music and calling.",img:makeTitleImage("TWS Wireless Earbuds","earbuds")},
+
+{id:8,name:"Over-Ear Headphones",cat:"Audio",price:2190,desc:"Comfortable listening experience.",img:makeTitleImage("Over-Ear Headphones","headphones")},
+
+{id:9,name:"Bluetooth Speaker",cat:"Audio",price:1790,desc:"Portable wireless speaker.",img:makeTitleImage("Bluetooth Speaker","speaker")},
+
+
+{id:10,name:"Laptop Sleeve 15.6",cat:"Laptop Accessories",price:950,desc:"Protective laptop sleeve.",img:makeTitleImage("Laptop Sleeve 15.6","sleeve")},
+
+{id:11,name:"Aluminium Laptop Stand",cat:"Laptop Accessories",price:1350,desc:"Ergonomic laptop support.",img:makeTitleImage("Aluminium Laptop Stand","laptop-stand")},
+
+{id:12,name:"HD USB Webcam",cat:"Laptop Accessories",price:1890,desc:"Webcam for meetings and classes.",img:makeTitleImage("HD USB Webcam","webcam")},
+
+
+{id:13,name:"Wireless Keyboard & Mouse",cat:"Computer Peripherals",price:1650,desc:"Wireless desktop combo.",img:makeTitleImage("Wireless Keyboard & Mouse","keyboard")},
+
+{id:14,name:"Extended Mouse Pad",cat:"Computer Peripherals",price:490,desc:"Smooth gaming desk pad.",img:makeTitleImage("Extended Mouse Pad","mousepad")},
+
+{id:15,name:"4-Port USB Hub",cat:"Computer Peripherals",price:780,desc:"Expand USB connectivity.",img:makeTitleImage("4-Port USB Hub","hub")},
+
+
+{id:16,name:"64GB MicroSD Card",cat:"Storage",price:690,desc:"Portable digital storage.",img:makeTitleImage("64GB MicroSD Card","sd-card")},
+
+{id:17,name:"64GB USB Flash Drive",cat:"Storage",price:550,desc:"Compact file storage.",img:makeTitleImage("64GB USB Flash Drive","flash-drive")},
+
+{id:18,name:"USB-C OTG Drive",cat:"Storage",price:790,desc:"Convenient file transfer.",img:makeTitleImage("USB-C OTG Drive","otg-drive")},
+
+
+{id:19,name:"Smartwatch",cat:"Smart Gadgets",price:2490,desc:"Smart everyday companion.",img:makeTitleImage("Smartwatch","watch")},
+
+{id:20,name:"Mini Ring Light",cat:"Smart Gadgets",price:850,desc:"Lighting for video calls.",img:makeTitleImage("Mini Ring Light","ring-light")},
+
+{id:21,name:"Rechargeable Mini Fan",cat:"Smart Gadgets",price:590,desc:"Compact portable mini fan.",img:makeTitleImage("Rechargeable Mini Fan","fan")}
 ];
 
 let cart = [];
@@ -751,7 +809,7 @@ function updateCart(){
   total+=p.price*item.qty;
   return `
   <div class="cart-item">
-   <img src="${p.img}" alt="">
+   <img src="${p.img}" alt="${p.name}">
    <div>
     <p>${p.name}</p>
     <small>${money(p.price)} × ${item.qty}</small><br>
@@ -860,6 +918,9 @@ function showToast(message){
 }
 
 // INITIALIZE
+document.querySelectorAll("[data-title-image]").forEach(image=>{
+ image.src=makeTitleImage(image.dataset.titleImage,image.dataset.imageType);
+});
 createFilters();
 renderProducts();
 updateCart();
